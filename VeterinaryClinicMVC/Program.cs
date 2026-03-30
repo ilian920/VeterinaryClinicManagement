@@ -42,9 +42,9 @@ using (var scope = app.Services.CreateScope())
     try
     {
         var context = services.GetRequiredService<VetClinicDbContext>();
-        logger.LogInformation("Applying database migrations...");
-        context.Database.Migrate();
-        logger.LogInformation("Database migrations applied successfully.");
+        logger.LogInformation("Ensuring database schema is created...");
+        context.Database.EnsureCreated();
+        logger.LogInformation("Database schema ready.");
         await DbSeeder.SeedAsync(context);
         logger.LogInformation("Database seeding completed.");
     }
