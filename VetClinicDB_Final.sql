@@ -1,6 +1,10 @@
 -- MySQL Database Schema for VetClinicDB
 -- Exported from SQLite with actual data
 
+-- Create database if not exists
+CREATE DATABASE IF NOT EXISTS VetClinicDB;
+USE VetClinicDB;
+
 -- Drop existing tables if needed
 DROP TABLE IF EXISTS `Vaccinations`;
 DROP TABLE IF EXISTS `MedicalRecords`;
