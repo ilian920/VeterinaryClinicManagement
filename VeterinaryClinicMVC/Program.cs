@@ -8,12 +8,16 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
-// Add DbContext – MySQL (Pomelo) only
+// Add DbContext – SQLite (dev) or MySQL (prod) based on Provider config key
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")!;
+var provider = builder.Configuration.GetConnectionString("Provider") ?? "MySQL";
 
 builder.Services.AddDbContext<VetClinicDbContext>(options =>
 {
-    options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString));
+    if (provider.Equals("SQLite", StringComparison.OrdinalIgnoreCase))
+        options.UseSqlite(connectionString);
+    else
+        options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString));
 });
 
 // Register Data and Services layers
@@ -42,9 +46,9 @@ using (var scope = app.Services.CreateScope())
     try
     {
         var context = services.GetRequiredService<VetClinicDbContext>();
-        logger.LogInformation("Applying database migrations...");
-        context.Database.Migrate();
-        logger.LogInformation("Database migrations applied successfully.");
+        logger.LogInformation("Ensuring database schema is created...");
+        context.Database.EnsureCreated();
+        logger.LogInformation("Database schema ready.");
         await DbSeeder.SeedAsync(context);
         logger.LogInformation("Database seeding completed.");
     }
