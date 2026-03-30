@@ -8,12 +8,16 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
-// Add DbContext – MySQL (Pomelo) only
+// Add DbContext – SQLite (dev) or MySQL (prod) based on Provider config key
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")!;
+var provider = builder.Configuration.GetConnectionString("Provider") ?? "MySQL";
 
 builder.Services.AddDbContext<VetClinicDbContext>(options =>
 {
-    options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString));
+    if (provider.Equals("SQLite", StringComparison.OrdinalIgnoreCase))
+        options.UseSqlite(connectionString);
+    else
+        options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString));
 });
 
 // Register Data and Services layers
