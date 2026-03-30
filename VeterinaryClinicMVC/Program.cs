@@ -10,7 +10,7 @@ builder.Services.AddControllersWithViews();
 
 // Add DbContext – SQLite (dev) or MySQL (prod) based on Provider config key
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")!;
-var provider = builder.Configuration.GetConnectionString("Provider") ?? "MySQL";
+var provider = builder.Configuration["DatabaseProvider"] ?? "MySQL";
 
 builder.Services.AddDbContext<VetClinicDbContext>(options =>
 {
