@@ -1474,9 +1474,9 @@ dotnet run
 
 **Стъпка 3:** Навигирай до файла:
 ```
-VetClinicDB_Simple.sql
+VetClinicDB_Workbench.sql
 ```
-**⚠️ ЗАБЕЛЕЖКА:** Използвай `VetClinicDB_Simple.sql` - опростений файл с максимална съвместимост с MySQL Workbench
+**⚠️ ЗАБЕЛЕЖКА:** Използвай `VetClinicDB_Workbench.sql` - специално оптимизиран за MySQL Workbench съвместимост
 
 **Стъпка 4:** Щракни `Open`
 
