@@ -1,8 +1,11 @@
 -- MySQL Database Schema for VetClinicDB
 -- Exported from SQLite with actual data
+-- Character set: UTF-8
+
+SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- Create database if not exists
-CREATE DATABASE IF NOT EXISTS VetClinicDB;
+CREATE DATABASE IF NOT EXISTS VetClinicDB CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE VetClinicDB;
 
 -- Drop existing tables if needed
@@ -117,6 +120,6 @@ CREATE TABLE `Vaccinations` (
 
 -- User Data
 INSERT INTO Users (Id, Username, PasswordHash, Email, FirstName, LastName, Phone, Role, CreatedAt, IsActive) VALUES (1, 'admin', 'stPFLesbOzporPLL0RZCkw==:NgbKt3ZzrdQKCbL296xyGTX+rfwx9y4+gjdxRV0mT9E=', 'admin@vetclinic.bg', 'Admin', 'User', '0888123456', 0, '2026-03-20 15:17:26', 1);
-INSERT INTO Users (Id, Username, PasswordHash, Email, FirstName, LastName, Phone, Role, CreatedAt, IsActive) VALUES (2, 'owner1', 'Rcp513cdzkoghYSWbpGTgA==:0UZR4fao2a06vdZM7RAhCW8VbYRhh+Mt1JiwacM0iXw=', 'owner1@mail.bg', 'Петър', 'Стоянов', '0888555666', 2, '2026-03-20 15:17:26', 1);
-INSERT INTO Users (Id, Username, PasswordHash, Email, FirstName, LastName, Phone, Role, CreatedAt, IsActive) VALUES (3, 'owner2', 'QLQSldsSiQ0TCNlHoHp+nA==:8Oa3Gm8EH+KlcXSANfkf9JYE2zTLlh6/npGAJ1MZ/uc=', 'owner2@mail.bg', 'Елена', 'Василева', '0888777888', 2, '2026-03-20 15:17:26', 1);
-INSERT INTO Users (Id, Username, PasswordHash, Email, FirstName, LastName, Phone, Role, CreatedAt, IsActive) VALUES (4, 'marinova123', 'YCRPDiY1cP3YYyQw7WqPeQ==:4r7PBw8NAP2amIWv4wnJxWgQ8VICPFlgWG/tNdm+FgE=', 'marinova@gmail.com', 'Яна', 'Маринова', '077777770', 2, '2026-03-20 15:20:01', 1);
+INSERT INTO Users (Id, Username, PasswordHash, Email, FirstName, LastName, Phone, Role, CreatedAt, IsActive) VALUES (2, 'owner1', 'Rcp513cdzkoghYSWbpGTgA==:0UZR4fao2a06vdZM7RAhCW8VbYRhh+Mt1JiwacM0iXw=', 'owner1@mail.bg', 'Petar', 'Stoianov', '0888555666', 2, '2026-03-20 15:17:26', 1);
+INSERT INTO Users (Id, Username, PasswordHash, Email, FirstName, LastName, Phone, Role, CreatedAt, IsActive) VALUES (3, 'owner2', 'QLQSldsSiQ0TCNlHoHp+nA==:8Oa3Gm8EH+KlcXSANfkf9JYE2zTLlh6/npGAJ1MZ/uc=', 'owner2@mail.bg', 'Elena', 'Vasileva', '0888777888', 2, '2026-03-20 15:17:26', 1);
+INSERT INTO Users (Id, Username, PasswordHash, Email, FirstName, LastName, Phone, Role, CreatedAt, IsActive) VALUES (4, 'marinova123', 'YCRPDiY1cP3YYyQw7WqPeQ==:4r7PBw8NAP2amIWv4wnJxWgQ8VICPFlgWG/tNdm+FgE=', 'marinova@gmail.com', 'Jana', 'Marinova', '077777770', 2, '2026-03-20 15:20:01', 1);
