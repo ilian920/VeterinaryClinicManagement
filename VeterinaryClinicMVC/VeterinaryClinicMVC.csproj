@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
 
   <ItemGroup>
+    <ProjectReference Include="..\VeterinaryClinic.Data\VeterinaryClinic.Data.csproj" />
     <ProjectReference Include="..\VeterinaryClinic.Shared\VeterinaryClinic.Shared.csproj" />
     <ProjectReference Include="..\VeterinaryClinic.Services\VeterinaryClinic.Services.csproj" />
   </ItemGroup>
