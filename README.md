@@ -1474,8 +1474,9 @@ dotnet run
 
 **Стъпка 3:** Навигирай до файла:
 ```
-VetClinicDB_Final.sql
+VetClinicDB_Clean.sql
 ```
+**⚠️ ЗАБЕЛЕЖКА:** Използвай `VetClinicDB_Clean.sql` (НЕ `VetClinicDB_Final.sql`) - чистият файл има по-добра съвместимост с MySQL Workbench
 
 **Стъпка 4:** Щракни `Open`
 
